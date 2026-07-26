@@ -94,7 +94,10 @@ defmodule Auction.MixProject do
         "esbuild auction --minify",
         "phx.digest"
       ],
-      precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]
+      precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"],
+      seed: [
+        "run priv/repo/seeds/auction_items.exs"
+      ]
     ]
   end
 end
