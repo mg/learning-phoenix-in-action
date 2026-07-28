@@ -1,6 +1,5 @@
 defmodule Auction.Auction do
-  use Ash.Domain,
-    otp_app: :auction
+  use Ash.Domain, otp_app: :auction, extensions: [AshPhoenix]
 
   resources do
     resource Auction.Auction.Item do

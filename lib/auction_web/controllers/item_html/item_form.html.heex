@@ -1,0 +1,7 @@
+<.form for={@form} action={@action}>
+  <.input field={@form[:title]} type="text" label="Title" />
+  <.input field={@form[:description]} type="text" label="Description" />
+  <.input field={@form[:ends_at]} type="datetime-local" label="Ends at" />
+  <.button href={~p"/items"}>Back</.button>
+  <.button>Save</.button>
+</.form>

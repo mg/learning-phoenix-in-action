@@ -1,0 +1,19 @@
+<Layouts.flash_group flash={@flash} />
+
+<ul>
+  <%= for item <- @items do %>
+    <li class="item">
+      <a href={~p"/items/#{item.id}"}><strong>{item.title}</strong>: {item.description}</a>
+      <.button href={~p"/items/#{item.id}/edit"}>Edit</.button>
+      <.button
+        href={~p"/items/#{item.id}"}
+        method="delete"
+        data-confirm="Are you sure you want to delete this item?"
+      >
+        Delete
+      </.button>
+    </li>
+  <% end %>
+</ul>
+
+<a link href={~p"/items/new"}>New Item</a>
