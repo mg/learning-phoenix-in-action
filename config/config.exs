@@ -1,5 +1,5 @@
 import Config
-config :auction, ecto_repos: [Auction.Repo], ash_domains: [Auction.Auction]
+config :auction, ecto_repos: [Auction.Repo], ash_domains: [Auction.Accounts, Auction.Auction]
 # This file is responsible for configuring your application
 # and its dependencies with the aid of the Config module.
 #

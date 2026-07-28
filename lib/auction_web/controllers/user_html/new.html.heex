@@ -1,0 +1,7 @@
+<.form for={@form} action={~p"/users"}>
+  <.input field={@form[:username]} type="text" label="Username" />
+  <.input field={@form[:email]} type="email" label="Email" />
+  <.input field={@form[:password]} type="password" label="Password" />
+  <.input field={@form[:password_confirmation]} type="password" label="Confirm Password" />
+  <.button>Register</.button>
+</.form>

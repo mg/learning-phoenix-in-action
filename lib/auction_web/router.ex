@@ -20,6 +20,7 @@ defmodule AuctionWeb.Router do
     get("/", PageController, :home)
 
     resources "/items", ItemController
+    resources "/users", UserController
   end
 
   # Other scopes may use custom stacks.
