@@ -1,0 +1,7 @@
+<h1>Login</h1>
+
+<.form for={@form} action={~p"/login"}>
+  <.input field={@form[:username]} type="text" label="Username" />
+  <.input field={@form[:password]} type="password" label="Password" />
+  <.button>Login</.button>
+</.form>

@@ -13,4 +13,22 @@ defmodule Auction.Accounts do
       define(:delete_user, action: :destroy)
     end
   end
+
+  def authenticate_user(username, password)
+      when is_binary(username) and is_binary(password) do
+    case get_user_by_username(username) do
+      {:ok, user} ->
+        if Bcrypt.verify_pass(password, user.password_hash) do
+          {:ok, user}
+        else
+          :error
+        end
+
+      {:error, _error} ->
+        # Performs a dummy hash check to reduce username-enumeration
+        # timing differences.
+        Bcrypt.no_user_verify()
+        :error
+    end
+  end
 end
