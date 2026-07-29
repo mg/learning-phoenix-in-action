@@ -1,0 +1,14 @@
+<.app flash={@flash}>
+  <nav class="flex items-center justify-between p-4 bg-gray-800 text-white">
+    <div class="flex items-center space-x-4">
+      <.link navigate={~p"/"} class="text-lg font-semibold">Auction</.link>
+      <.link navigate={~p"/items"}>Items</.link>
+      <.link navigate={~p"/users"}>Users</.link>
+    </div>
+    <div>
+      <span class="mr-4">Logged in as: {@current_user.username}</span>
+      <.link href={~p"/logout"} method="delete" class="text-red-500">Logout</.link>
+    </div>
+  </nav>
+  {@inner_content}
+</.app>

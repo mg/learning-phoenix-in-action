@@ -4,6 +4,9 @@ defmodule AuctionWeb.UserController do
 
   alias Auction.Accounts
 
+  plug :prevent_unauthorized_access when action in [:show, :edit]
+  plug :put_layout, html: {AuctionWeb.Layouts, :logged_in}
+
   def index(conn, _params) do
     users = Accounts.read_users!()
     render(conn, :index, users: users)
@@ -61,5 +64,23 @@ defmodule AuctionWeb.UserController do
     conn
     |> put_flash(:info, "User deleted successfully.")
     |> redirect(to: ~p"/users")
+  end
+
+  defp prevent_unauthorized_access(conn, _opts) do
+    current_user_id = get_session(conn, :user_id)
+
+    requested_user_id =
+      conn.params
+      |> Map.get("id")
+      |> String.to_integer()
+
+    if current_user_id != requested_user_id do
+      conn
+      |> put_flash(:error, "Unauthorized access.")
+      |> redirect(to: ~p"/users")
+      |> halt()
+    else
+      conn
+    end
   end
 end

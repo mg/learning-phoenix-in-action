@@ -4,6 +4,8 @@ defmodule AuctionWeb.ItemController do
 
   alias Auction.Auction
 
+  plug :put_layout, html: {AuctionWeb.Layouts, :logged_in}
+
   def index(conn, _params) do
     items = Auction.read_items!()
     render(conn, :index, items: items)

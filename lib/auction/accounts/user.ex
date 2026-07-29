@@ -22,15 +22,25 @@ defmodule Auction.Accounts.User do
         constraints(min_length: 8)
       end
 
-      change(fn changeset, _context ->
-        password = Ash.Changeset.get_argument(changeset, :password)
-        password_hash = Bcrypt.hash_pwd_salt(password)
+      argument :password_confirmation, :string do
+        allow_nil?(false)
+        sensitive?(true)
+      end
 
-        Ash.Changeset.force_change_attribute(
-          changeset,
-          :password_hash,
-          password_hash
-        )
+      validate(confirm(:password, :password_confirmation))
+
+      change(fn changeset, _context ->
+        case Ash.Changeset.get_argument(changeset, :password) do
+          password when is_binary(password) ->
+            Ash.Changeset.force_change_attribute(
+              changeset,
+              :password_hash,
+              Bcrypt.hash_pwd_salt(password)
+            )
+
+          _ ->
+            changeset
+        end
       end)
     end
   end

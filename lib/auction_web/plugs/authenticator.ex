@@ -18,14 +18,14 @@ defmodule AuctionWeb.Plugs.Authenticator do
 
       user_id ->
         case Accounts.get_user_by_id(user_id) do
-          nil ->
+          {:ok, user} ->
+            assign(conn, :current_user, user)
+
+          {:error, _error} ->
             conn
             |> configure_session(drop: true)
             |> redirect(to: ~p"/login")
             |> halt()
-
-          user ->
-            assign(conn, :current_user, user)
         end
     end
   end

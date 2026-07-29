@@ -8,6 +8,9 @@ defmodule AuctionWeb.Router do
     plug(:put_root_layout, html: {AuctionWeb.Layouts, :root})
     plug(:protect_from_forgery)
     plug(:put_secure_browser_headers)
+  end
+
+  pipeline :authenticated do
     plug(AuctionWeb.Plugs.Authenticator)
   end
 
@@ -18,13 +21,18 @@ defmodule AuctionWeb.Router do
   scope "/", AuctionWeb do
     pipe_through :browser
 
+    get "/login", SessionController, :new
+    post "/login", SessionController, :create
+  end
+
+  scope "/", AuctionWeb do
+    pipe_through [:browser, :authenticated]
+
     get("/", PageController, :home)
 
     resources "/items", ItemController
     resources "/users", UserController
 
-    get "/login", SessionController, :new
-    post "/login", SessionController, :create
     delete "/logout", SessionController, :delete
   end
 
